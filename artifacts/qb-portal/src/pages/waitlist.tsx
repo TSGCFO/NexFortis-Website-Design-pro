@@ -90,7 +90,7 @@ export default function Waitlist() {
     <div>
       <SEO
         title="Join the Waitlist"
-        description="Be the first to know when new NexFortis QuickBooks services launch."
+        description="Join the NexFortis waitlist and be the first to know when new QuickBooks services launch for Canadian businesses. Enter your email to get notified."
         path="/waitlist"
       />
       <section className="section-brand-navy py-16">

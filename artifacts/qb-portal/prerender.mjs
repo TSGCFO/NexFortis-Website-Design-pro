@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
 import { dedupeSeoTags } from "../../lib/seo-dedupe.mjs";
 import { createStaticServer, validatePrerenderedHtml, replaceTitleTag } from "../../lib/prerender-utils.mjs";
+import { demoteNoscriptHeadings } from "../../lib/noscript-headings.mjs";
 import { execSync } from "node:child_process";
 
 function findChromium() {
@@ -235,10 +236,17 @@ async function prerender() {
         // react-helmet-async sets document.title via DOM mutation; capture
         // the live document.title and inject it back into the serialized HTML.
         const liveTitle = await page.evaluate(() => document.title);
-        const cleaned = dedupeSeoTags(
-          replaceTitleTag(html, liveTitle)
-            .replace(/<script[^>]*replit-dev-banner[^>]*>[\s\S]*?<\/script>/gi, "")
-            .replace(/<script[^>]*cartographer[^>]*>[\s\S]*?<\/script>/gi, ""),
+        // The shell's <noscript> fallback carries its own <h1>. Left as-is,
+        // every prerendered page would ship two <h1> elements in its raw
+        // HTML (the page heading plus the fallback's). Demote the fallback
+        // heading to a <p> here; the shell itself is written separately
+        // below and keeps its single heading.
+        const cleaned = demoteNoscriptHeadings(
+          dedupeSeoTags(
+            replaceTitleTag(html, liveTitle)
+              .replace(/<script[^>]*replit-dev-banner[^>]*>[\s\S]*?<\/script>/gi, "")
+              .replace(/<script[^>]*cartographer[^>]*>[\s\S]*?<\/script>/gi, ""),
+          ),
         );
         validatePrerenderedHtml({
           route,
@@ -298,10 +306,12 @@ async function prerender() {
         await new Promise((r) => setTimeout(r, 250));
         const nfHtml = await nfPage.content();
         const nfTitle = await nfPage.evaluate(() => document.title);
-        const nfCleaned = dedupeSeoTags(
-          replaceTitleTag(nfHtml, nfTitle)
-            .replace(/<script[^>]*replit-dev-banner[^>]*>[\s\S]*?<\/script>/gi, "")
-            .replace(/<script[^>]*cartographer[^>]*>[\s\S]*?<\/script>/gi, ""),
+        const nfCleaned = demoteNoscriptHeadings(
+          dedupeSeoTags(
+            replaceTitleTag(nfHtml, nfTitle)
+              .replace(/<script[^>]*replit-dev-banner[^>]*>[\s\S]*?<\/script>/gi, "")
+              .replace(/<script[^>]*cartographer[^>]*>[\s\S]*?<\/script>/gi, ""),
+          ),
         );
         await fs.writeFile(path.join(distDir, "404.html"), nfCleaned, "utf-8");
         console.log(`[prerender] wrote branded 404 page -> 404.html`);
