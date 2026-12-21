@@ -37,7 +37,9 @@ export interface CategoryFAQ {
 export interface CategoryContent {
   /** ~80-120-word prose intro, rendered above the product grid. */
   intro: string;
-  /** Override for <meta name="description"> on this category page. */
+  /** Override for <meta name="description"> on this category page.
+   *  Keep it between 110 and 155 characters: search engines cut longer
+   *  descriptions off mid-sentence, and site audits flag both extremes. */
   metaDescription: string;
   /** 3-4 FAQ pairs, rendered below the product grid and emitted as
    *  FAQPage JSON-LD for rich-result eligibility. */
@@ -47,7 +49,7 @@ export interface CategoryContent {
 export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "quickbooks-conversion": {
     metaDescription:
-      "Convert QuickBooks Enterprise Canadian Edition to Pro or Premier with GST/HST, payroll history, and audit trail preserved. Same-business-day turnaround, 30-minute guaranteed option, complete-conversion refund guarantee.",
+      "Convert QuickBooks Enterprise Canadian Edition to Pro or Premier with GST/HST, payroll history, and audit trail preserved. Same-business-day turnaround.",
     intro:
       "Convert QuickBooks Enterprise Canadian Edition to Pro or Premier with Canadian GST/HST tax codes, payroll history, customer/vendor lists, item lists, audit trail, and memorized transactions all preserved. Most Canadian SMBs originally bought Enterprise when its premium over Pro/Premier was modest — current Intuit pricing has widened that gap to thousands of dollars per year for features most businesses never use. We accept .QBW, .QBB, and .QBM files, return your converted data the same business day, and offer a guaranteed 30-minute turnaround when a deadline cannot wait. Every conversion is backed by a complete-conversion guarantee or full refund.",
     faqs: [
@@ -71,7 +73,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "quickbooks-data-services": {
     metaDescription:
-      "QuickBooks data services for problems Condense Data can't solve: audit trail removal, super-condense, CRA period copies, file recovery, list cleanup, and Multi-Currency reversal. Returned in your existing QuickBooks version.",
+      "QuickBooks data services beyond Condense Data: audit trail removal, super-condense, CRA period copies, file recovery, and Multi-Currency reversal.",
     intro:
       "QuickBooks data services for the problems Intuit's Condense Data tool can't solve: removing audit trails older than a target date, super-condensing oversized company files, building CRA-ready period copies, recovering corrupted .QBW files, eliminating duplicate names from bloated lists, and reversing the one-way Multi-Currency switch. Audit-trail removal alone reduces file size by 30 to 50 percent and noticeably speeds up day-to-day work — and it is often required when handing files to CRA or new owners during an acquisition. Every job operates on your existing QuickBooks Desktop file and returns a clean working copy in the same version you use today.",
     faqs: [
@@ -100,7 +102,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "platform-migrations": {
     metaDescription:
-      "Migrate Sage 50 (Simply Accounting), AccountEdge, or MYOB into QuickBooks Desktop with all customers, vendors, items, accounts, and the last two fiscal years converted by default. Sage Projects-to-Classes mapping available.",
+      "Migrate Sage 50 (Simply Accounting), AccountEdge, or MYOB into QuickBooks Desktop. Lists, accounts, and the last two fiscal years are converted by default.",
     intro:
       "Move your full ledger from Sage 50 (formerly Simply Accounting), AccountEdge, or MYOB into QuickBooks Desktop with all customers, vendors, items, accounts, opening balances, and the last two fiscal years of transactions converted by default. We support every Sage 50 Canadian Edition release back through Simply Accounting Pro and Premium, plus AccountEdge and the Australian/New Zealand MYOB lineage. Conversions land directly in QuickBooks Pro, Premier, or Enterprise — no third-party intermediate format, no manual data re-entry, no balance reconciliation work for you to redo. Additional fiscal years and Sage Projects-to-QuickBooks-Classes mapping are available as optional add-ons.",
     faqs: [
@@ -124,7 +126,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "volume-packs": {
     metaDescription:
-      "Prepaid QuickBooks conversion volume packs for Canadian accountants and bookkeepers. 5-pack and 10-pack tiers with our lowest per-conversion rate, no expiry, single GST/HST invoice line at firm level.",
+      "Prepaid QuickBooks conversion packs for Canadian accountants and bookkeepers. 5-pack and 10-pack tiers at our lowest per-conversion rate.",
     intro:
       "Prepaid conversion packs for accountants, bookkeepers, and IT consultants who convert multiple client files per month. Each pack credits one standard Enterprise→Pro/Premier conversion, with the per-file rate dropping at the 5-pack and again at the 10-pack tier — the lowest per-conversion price we offer. Packs never expire, files in the pack can be from different clients, and any of our Canadian Conversion Services upgrades (rush delivery, complex-file handling, 30-minute guaranteed turnaround) can be applied per file at standard upgrade pricing. Invoicing supports firm-level billing under a single GST/HST invoice line.",
     faqs: [
